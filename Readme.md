@@ -21,74 +21,74 @@
 - [Usage](#-usage)
 - [Results & Performance](#-results--performance)
 - [Team & Acknowledgements](#-team--acknowledgements)
+- [License](#-license)
 
 ---
 
 ## 📝 About the Project
 
-Unmanned Aerial Vehicles (UAVs) pose increasing security risks to critical infrastructure and privacy. Traditional detection methods like Radar and Cameras often fail against small plastic drones or in low-light conditions.
+Unmanned Aerial Vehicles (UAVs) pose increasing security risks to critical infrastructure and personal privacy. Traditional detection techniques such as radar and vision-based systems often struggle with small consumer drones, cluttered environments, or low-light conditions.
 
-**Sky-Watch Tactical** is a low-cost, passive **Acoustic Drone Detection System** designed to monitor airspace in real-time. It leverages a **Raspberry Pi 5** and a **ReSpeaker 4-Mic Array** to listen for the unique audio signatures of drone motors. Using a lightweight **Random Forest** machine learning model, the system detects drones and triangulates their **Direction of Arrival (DOA)** instantly, all while operating completely offline at the edge.
+**Sky-Watch Tactical** is a low-cost, passive **Acoustic Drone Detection System** designed for real-time airspace monitoring. It uses a **Raspberry Pi 5** and a **Seeed Studio ReSpeaker 4-Mic Array** to capture the unique acoustic signatures of drone motors. A lightweight **Random Forest** machine-learning model classifies incoming audio and estimates the **Direction of Arrival (DOA)**, enabling rapid localization. The entire system runs **offline at the edge**, ensuring privacy and low latency.
 
 ---
 
 ## ✨ Key Features
 
-- **🌲 Edge AI Core:** Optimized Random Forest classifier achieving **~96% accuracy** with sub-350ms latency.
-- **🧭 Real-Time Localization:** Triangulates sound source angle (0°-360°) using Time Difference of Arrival (TDOA) via the 4-mic array.
-- **🔇 Intelligent Noise Filtering:** Distinguishes drones from wind, traffic, and human speech using **MFCCs** and **Delta features**.
-- **🖥️ Tactical Dashboard:** Standalone Python GUI that acts like a radar for immediate situational awareness (Red/Green status).
-- **🔒 Privacy-First:** Runs entirely offline (no cloud dependency), ensuring data security.
-- **⚡ Automatic Gain Control (AGC):** Dynamically adjusts microphone sensitivity to detect distant targets.
+- **🌲 Edge AI Core:** Optimized Random Forest classifier achieving **~96% accuracy** with sub-350 ms inference latency.
+- **🧭 Real-Time Localization:** Estimates sound source direction (0°–360°) using Time Difference of Arrival (TDOA) from the 4-microphone array.
+- **🔇 Intelligent Noise Filtering:** Differentiates drones from wind, traffic, and human speech using MFCC, spectral, and temporal features.
+- **🖥️ Tactical Dashboard:** Standalone Python GUI with radar-style visualization and clear detection status (Red/Green).
+- **🔒 Privacy-First:** Fully offline operation with no cloud dependency.
+- **⚡ Automatic Gain Control (AGC):** Dynamically adjusts microphone sensitivity to detect distant drones.
 
 ---
 
 ## 🏗 System Architecture
 
-The system follows a modular pipeline from data acquisition to visualization:
+The system follows a modular, real-time processing pipeline:
 
-1.  **Audio Capture:** 6-channel raw audio input via ReSpeaker Mic Array.
-2.  **Preprocessing:** Signal cleaning and digital AGC to boost faint signals.
-3.  **Feature Extraction:** `Librosa` extracts MFCCs, Spectral Contrast, Chroma, and Zero-Crossing Rate.
-4.  **Inference Engine:** Random Forest model classifies audio chunks as "Drone" or "Noise".
-5.  **Localization:** DOA algorithm calculates the angle of arrival if a drone is detected.
-6.  **Visualization:** Updates the Radar GUI with target position and confidence levels.
+1. **Audio Capture:** Raw multi-channel audio input from the ReSpeaker 4-Mic Array
+2. **Preprocessing:** Noise reduction, framing, normalization, and digital AGC
+3. **Feature Extraction:** MFCCs, Spectral Contrast, Chroma, and Zero-Crossing Rate using `librosa`
+4. **Inference Engine:** Random Forest model classifies audio as **Drone** or **Noise**
+5. **Localization:** DOA algorithm estimates the angle of arrival when a drone is detected
+6. **Visualization:** Radar dashboard updates with target position and confidence
 
 ---
 
 ## 🛠 Hardware Requirements
 
-To replicate this project, you will need the following components:
-
-- **Single Board Computer:** Raspberry Pi 5 (8GB RAM recommended).
-- **Microphone Array:** Seeed Studio ReSpeaker 4-Mic Array (USB).
-- **Power Supply:** USB-C PD 27W Power Supply (Critical for stable Pi 5 performance under load).
-- **Cooling:** Raspberry Pi Active Cooler.
-- **Display:** Any HDMI Monitor (for the Dashboard).
-- **Storage:** High-speed MicroSD Card (32GB+).
+- **Single Board Computer:** Raspberry Pi 5 (8 GB RAM recommended)
+- **Microphone Array:** Seeed Studio ReSpeaker 4-Mic Array (USB)
+- **Power Supply:** USB-C PD 27 W
+- **Cooling:** Raspberry Pi Active Cooler
+- **Display:** HDMI monitor
+- **Storage:** High-speed microSD card (32 GB or higher)
 
 ---
 
 ## 💻 Tech Stack
 
-- **Language:** Python 3.11
+- **Programming Language:** Python 3.11
 - **Machine Learning:** Scikit-learn, Joblib
 - **Audio Processing:** Librosa, NumPy, PyAudio, SciPy
-- **Hardware Interface:** Seeed-Voicecard Drivers
-- **Visualization:** Matplotlib (Animation API), Tkinter
+- **Hardware Interface:** Seeed Voicecard Drivers
+- **Visualization & GUI:** Matplotlib (Animation API), Tkinter
 
 ---
 
 ## 📊 Dataset
 
-We curated a custom dataset containing real-world audio of commercial quadcopters in various flight scenarios (hovering, fly-bys, take-offs) and diverse environmental noise.
+A custom dataset was created using real-world recordings of commercial quadcopters and diverse environmental noise samples.
 
-🔗 **[Download Dataset on Kaggle](https://www.kaggle.com/datasets/gautamdhawan55/merged-drone)**
+🔗 **Dataset:**  
+https://www.kaggle.com/datasets/gautamdhawan55/merged-drone
 
-**Dataset Structure:**
+**Dataset Structure**
 
-- `drone/`: 148+ samples of UAV motor sounds.
-- `noise/`: 125+ samples of wind, traffic, and silence.
+- `drone/` – 148+ UAV motor sound samples
+- `noise/` – 125+ ambient noise samples
 
 ---
 
@@ -97,8 +97,79 @@ We curated a custom dataset containing real-world audio of commercial quadcopter
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/your-username/acoustic-drone-detection.git](https://github.com/your-username/acoustic-drone-detection.git)
+git clone https://github.com/your-username/acoustic-drone-detection.git
 cd acoustic-drone-detection
-'''
-
 ```
+
+### 2. Install System Dependencies (Raspberry Pi)
+
+```bash
+sudo apt update
+sudo apt install python3-pyaudio portaudio19-dev libatlas-base-dev
+```
+
+### 3. Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 🚀 Usage
+
+### Phase 1: Model Training (Optional)
+
+1. Place the dataset folder inside the project directory
+2. Open `training.ipynb`
+3. Run all cells to preprocess audio and train the model
+4. Generated files:
+   - `drone_brain_v2.pkl`
+   - `feature_scaler.pkl`
+
+---
+
+### Phase 2: Real-Time Deployment
+
+```bash
+python3 main.py
+```
+
+The radar dashboard will launch and highlight detected drones in **red** with direction locking.
+
+---
+
+## 📈 Results & Performance
+
+- **Classification Accuracy:** 96.32%
+- **Inference Latency:** < 350 ms per audio chunk
+- **Detection Range:** ~10 meters
+- **Localization Accuracy:** ±15° error
+- **Thermal Stability:** CPU temperature < 65 °C
+
+---
+
+## 👥 Team & Acknowledgements
+
+**Capstone Project (CPG-179)**  
+**Thapar Institute of Engineering & Technology, Patiala**
+
+**Team Members**
+
+- Miet Pamecha (102203012)
+- Gautam Dhawan (102203061)
+- Lipsita Devgan (102203408)
+- Tamanna Bajaj (102203413)
+- Devansh Dhir (102203449)
+
+**Faculty Mentor**
+
+- **Dr. Sharad Saxena**  
+  Associate Professor, Department of Computer Science & Engineering
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.  
+See the `LICENSE` file for details.
