@@ -3,7 +3,6 @@
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Hardware](https://img.shields.io/badge/Hardware-Raspberry_Pi_5-red)
-![License](https://img.shields.io/badge/License-MIT-green)
 
 **Real-Time UAV Identification and Localization using Edge AI**
 
@@ -29,7 +28,7 @@
 
 Unmanned Aerial Vehicles (UAVs) pose increasing security risks to critical infrastructure and personal privacy. Traditional detection techniques such as radar and vision-based systems often struggle with small consumer drones, cluttered environments, or low-light conditions.
 
-**Sky-Watch Tactical** is a low-cost, passive **Acoustic Drone Detection System** designed for real-time airspace monitoring. It uses a **Raspberry Pi 5** and a **Seeed Studio ReSpeaker 4-Mic Array** to capture the unique acoustic signatures of drone motors. A lightweight **Random Forest** machine-learning model classifies incoming audio and estimates the **Direction of Arrival (DOA)**, enabling rapid localization. The entire system runs **offline at the edge**, ensuring privacy and low latency.
+**Acoustic Drone Detection System** designed for real-time airspace monitoring. It uses a **Raspberry Pi 5** and a **Seeed Studio ReSpeaker 4-Mic Array** to capture the unique acoustic signatures of drone motors. A lightweight **Random Forest** machine-learning model classifies incoming audio and estimates the **Direction of Arrival (DOA)**, enabling rapid localization. The entire system runs **offline at the edge**, ensuring privacy and low latency.
 
 ---
 
@@ -169,7 +168,3 @@ The radar dashboard will launch and highlight detected drones in **red** with di
 
 ---
 
-## 📜 License
-
-This project is licensed under the **MIT License**.  
-See the `LICENSE` file for details.
